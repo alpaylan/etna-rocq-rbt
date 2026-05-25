@@ -29,7 +29,7 @@ Local Open Scope nat_scope.
 #[local] Instance FuzzyNat : Fuzzy nat :=
 {| fuzz n :=  (choose (n - 5, n + 5)) |}.
 
-Derive (Arbitrary, Show, Sized, Fuzzy) for Tree.
+Derive Instance (Arbitrary, Show, Sized, Fuzzy) for Tree.
 
 
 

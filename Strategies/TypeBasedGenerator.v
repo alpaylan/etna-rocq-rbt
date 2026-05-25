@@ -15,7 +15,7 @@ From RBT Require Import Impl Spec.
 
 (* --------------------- Generator --------------------- *)
 
-Derive (Arbitrary, Shrink) for Tree.
+Derive Instance (Arbitrary, Shrink) for Tree.
 
 (* --------------------- Tests --------------------- *)
 

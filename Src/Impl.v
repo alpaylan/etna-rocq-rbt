@@ -15,7 +15,7 @@ Notation "A <?? B" := (Z_lt_le_dec A B) (at level 70, no associativity).
 
 
 Inductive Color := R | B.
-Derive (Arbitrary, Show) for Color.
+Derive Instance (Arbitrary, Show) for Color.
 
 
 Inductive Tree :=
@@ -87,11 +87,11 @@ Fixpoint insert (key: Z) (val: Z) (t: Tree) : Tree :=
     match x, vx, s with
     | x, vx, E =>
     (*! *)
-(*!
     T R E x vx E
-*)
     (*!! miscolor_insert *)
+    (*!
     T B E x vx E
+    *)
     (* !*)
     | x, vx, (T rb a y vy b) =>
     (*! *)
