@@ -1,7 +1,12 @@
 name = "rbt-rocq"
 language = "Rocq"
 description = "Red-Black Tree property-based testing workload (Rocq/Coq)."
-
+strategies = [
+  "BespokeGenerator", 
+  "SpecificationBasedGenerator",
+  "TypeBasedGenerator",
+  "TypeBasedFuzzer"]
+  
 mutations = [
   "delete_4",
   "insert_1",
