@@ -1,0 +1,126 @@
+RE.rbt.RbtSf.insert_valid: Closed under the global context
+RE.rbt.RbtSf.delete_correct: Axioms: Base.fuel : nat
+RE.rbt.RbtSf.sf_InsertPost: Closed under the global context
+RE.rbt.RbtSf.sf_InsertModel: Closed under the global context
+RE.rbt.RbtSf.sf_InsertValid: Closed under the global context
+RE.rbt.RbtSf.sf_DeletePost: Axioms: Base.fuel : nat
+RE.rbt.RbtSf.sf_DeleteModel: Axioms: Base.fuel : nat
+RE.rbt.RbtSf.sf_DeleteValid: Axioms: Base.fuel : nat
+RE.rbt.insert_1.Claims.bug_soundness: Closed under the global context
+RE.rbt.insert_1.Claims.bug_soundness_P: Closed under the global context
+RE.rbt.insert_1.Claims.fix_soundness: Closed under the global context
+RE.rbt.insert_1.Claims.fix_correctness: Closed under the global context
+RE.rbt.insert_1.Claims.fix_correctness_P: Closed under the global context
+RE.rbt.insert_1.Claims.footprint_sound: Closed under the global context
+RE.rbt.insert_1.Claims.footprint_exact: Closed under the global context
+RE.rbt.insert_2.Claims.bug_soundness: Closed under the global context
+RE.rbt.insert_2.Claims.bug_soundness_P: Closed under the global context
+RE.rbt.insert_2.Claims.fix_soundness: Closed under the global context
+RE.rbt.insert_2.Claims.fix_correctness: Closed under the global context
+RE.rbt.insert_2.Claims.fix_correctness_P: Closed under the global context
+RE.rbt.insert_2.Claims.footprint_sound: Closed under the global context
+RE.rbt.insert_2.Claims.footprint_exact: Closed under the global context
+RE.rbt.insert_3.Claims.bug_soundness: Closed under the global context
+RE.rbt.insert_3.Claims.bug_soundness_P: Closed under the global context
+RE.rbt.insert_3.Claims.fix_soundness: Closed under the global context
+RE.rbt.insert_3.Claims.fix_correctness: Closed under the global context
+RE.rbt.insert_3.Claims.fix_correctness_P: Closed under the global context
+RE.rbt.insert_3.Claims.footprint_sound: Closed under the global context
+RE.rbt.insert_3.Claims.footprint_exact: Closed under the global context
+RE.rbt.delete_4.Claims.bug_soundness: Axioms: Base.fuel : nat
+RE.rbt.delete_4.Claims.bug_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.delete_4.Claims.fix_soundness: Axioms: Base.fuel : nat
+RE.rbt.delete_4.Claims.fix_correctness: Axioms: Base.fuel : nat
+RE.rbt.delete_4.Claims.fix_correctness_P: Axioms: Base.fuel : nat
+RE.rbt.delete_4.Claims.footprint_sound: Axioms: Base.fuel : nat
+RE.rbt.delete_4.Claims.footprint_exact: Axioms: Base.fuel : nat
+RE.rbt.delete_5.Claims.bug_soundness: Axioms: Base.fuel : nat
+RE.rbt.delete_5.Claims.bug_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.delete_5.Claims.fix_soundness: Axioms: Base.fuel : nat
+RE.rbt.delete_5.Claims.fix_correctness: Axioms: Base.fuel : nat
+RE.rbt.delete_5.Claims.fix_correctness_P: Axioms: Base.fuel : nat
+RE.rbt.delete_5.Claims.footprint_sound: Axioms: Base.fuel : nat
+RE.rbt.delete_5.Claims.footprint_exact: Axioms: Base.fuel : nat
+RE.rbt.miscolor_insert.Claims.bug_soundness: Closed under the global context
+RE.rbt.miscolor_insert.Claims.bug_soundness_P: Closed under the global context
+RE.rbt.miscolor_insert.Claims.fix_soundness: Closed under the global context
+RE.rbt.miscolor_insert.Claims.fix_correctness: Closed under the global context
+RE.rbt.miscolor_insert.Claims.fix_correctness_P: Closed under the global context
+RE.rbt.miscolor_insert.Claims.footprint_sound: Closed under the global context
+RE.rbt.miscolor_insert.Claims.footprint_exact: Closed under the global context
+RE.rbt.no_balance_insert_1.Claims.bug_soundness: Closed under the global context
+RE.rbt.no_balance_insert_1.Claims.bug_soundness_P: Closed under the global context
+RE.rbt.no_balance_insert_1.Claims.fix_soundness: Closed under the global context
+RE.rbt.no_balance_insert_1.Claims.fix_correctness: Closed under the global context
+RE.rbt.no_balance_insert_1.Claims.fix_correctness_P: Closed under the global context
+RE.rbt.no_balance_insert_1.Claims.footprint_sound: Closed under the global context
+RE.rbt.no_balance_insert_1.Claims.footprint_exact: Closed under the global context
+RE.rbt.no_balance_insert_2.Claims.bug_soundness: Closed under the global context
+RE.rbt.no_balance_insert_2.Claims.bug_soundness_P: Closed under the global context
+RE.rbt.no_balance_insert_2.Claims.fix_soundness: Closed under the global context
+RE.rbt.no_balance_insert_2.Claims.fix_correctness: Closed under the global context
+RE.rbt.no_balance_insert_2.Claims.fix_correctness_P: Closed under the global context
+RE.rbt.no_balance_insert_2.Claims.footprint_sound: Closed under the global context
+RE.rbt.no_balance_insert_2.Claims.footprint_exact: Closed under the global context
+RE.rbt.miscolor_delete.Claims.bug_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.bug_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.refined_fix_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.fix_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.P_factors: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.fix_correctness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.fix_correctness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.footprint_iff: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.footprint_sound: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.footprint_exact: Axioms: Base.fuel : nat
+RE.rbt.miscolor_delete.Claims.collateral: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balLeft.Claims.bug_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balLeft.Claims.bug_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balLeft.Claims.fix_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balLeft.Claims.fix_correctness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balLeft.Claims.fix_correctness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balLeft.Claims.footprint_sound: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balLeft.Claims.footprint_exact: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balRight.Claims.bug_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balRight.Claims.bug_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balRight.Claims.fix_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balRight.Claims.fix_correctness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balRight.Claims.fix_correctness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balRight.Claims.footprint_sound: Axioms: Base.fuel : nat
+RE.rbt.miscolor_balRight.Claims.footprint_exact: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.bug_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.bug_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.refined_fix_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.P_factors: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.fix_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.fix_correctness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.fix_correctness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.footprint_sound: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.footprint_exact: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.footprint_iff: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_1.Claims.collateral: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.bug_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.bug_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.refined_fix_soundness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.P_factors: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.fix_soundness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.fix_correctness: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.fix_correctness_P: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.footprint_sound: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.footprint_exact: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.footprint_iff: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.collateral: Axioms: Base.fuel : nat
+RE.rbt.miscolor_join_2.Claims.dd_refined: Axioms: Base.fuel : nat
+RE.rbt.swap_bc.Claims.bug_soundness: Closed under the global context
+RE.rbt.swap_bc.Claims.bug_soundness_P: Closed under the global context
+RE.rbt.swap_bc.Claims.fix_soundness: Closed under the global context
+RE.rbt.swap_bc.Claims.fix_correctness: Closed under the global context
+RE.rbt.swap_bc.Claims.fix_correctness_P: Closed under the global context
+RE.rbt.swap_bc.Claims.footprint_sound: Closed under the global context
+RE.rbt.swap_bc.Claims.footprint_exact: Closed under the global context
+RE.rbt.swap_cd.Claims.bug_soundness: Closed under the global context
+RE.rbt.swap_cd.Claims.bug_soundness_P: Closed under the global context
+RE.rbt.swap_cd.Claims.fix_soundness: Closed under the global context
+RE.rbt.swap_cd.Claims.fix_correctness: Closed under the global context
+RE.rbt.swap_cd.Claims.fix_correctness_P: Closed under the global context
+RE.rbt.swap_cd.Claims.footprint_sound: Closed under the global context
+RE.rbt.swap_cd.Claims.footprint_exact: Closed under the global context
