@@ -10,3 +10,4 @@ Runners/BespokeGenerator_sampler.v
 Runners/TypeBasedGenerator_test_runner.v
 Runners/SpecificationBasedGenerator_test_runner.v
 Runners/TypeBasedFuzzer_test_runner.v
+Runners/Replay.v
