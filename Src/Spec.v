@@ -63,8 +63,16 @@ Definition consistentBlackHeight  (t: Tree) : bool :=
         end in
     fst (go t).
 
+(* -- "The root is black." *)
+Definition blackRoot (t: Tree) : bool :=
+    match t with
+    | E => true
+    | T B _ _ _ _ => true
+    | _ => false
+    end.
+
 Definition isRBT (t: Tree) : bool :=
-    isBST t && consistentBlackHeight t && noRedRed t
+    isBST t && consistentBlackHeight t && noRedRed t && blackRoot t
 .
 
 Definition color_eqb c1 c2 :=
