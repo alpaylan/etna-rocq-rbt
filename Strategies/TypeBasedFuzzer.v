@@ -78,7 +78,7 @@ Definition test_prop_InsertPost_fuzzer :=
 
 Definition test_prop_DeletePost (tkkp: Tree * Z * Z) :=  
   let '(t, k, k') := tkkp in
-  prop_DeletePost t k k.
+  prop_DeletePost t k k'.
 
 Definition test_prop_DeletePost_fuzzer :=
   fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_DeletePost.
@@ -106,7 +106,7 @@ Definition test_prop_DeleteModel_fuzzer :=
 
 Definition test_prop_InsertInsert (tkkpvvp: Tree * Z * Z * Z * Z)   :=  
   let '(t, k, k', v, v') := tkkpvvp in
-  prop_InsertInsert t k k' v v.
+  prop_InsertInsert t k k' v v'.
 
 Definition test_prop_InsertInsert_fuzzer :=
   fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_InsertInsert.
