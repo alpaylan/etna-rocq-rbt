@@ -42,6 +42,24 @@ Derive Instance (Arbitrary, Show, Sized, Fuzzy) for Tree.
     ret (ma,mb))
 |}.
 
+(* A failing case is reported as one s-expression, the way `Replay` reads it:
+   the property's arguments in a list, `(t k v)`, or the argument itself when
+   there is just one. The generated tuples nest to the left, so `show` would
+   print `((t, k), v)`. *)
+Class ShowArgs (A : Type) := show_args : A -> list string.
+
+#[local] Instance ShowArgsProd {A B} `{ShowArgs A} `{Show B} : ShowArgs (A * B) :=
+  fun ab => let '(a, b) := ab in show_args a ++ [show b].
+
+#[local] Instance ShowArgsOne {A} `{Show A} : ShowArgs A | 100 :=
+  fun a => [show a].
+
+Definition show_case {A} `{ShowArgs A} (a : A) : string :=
+  match show_args a with
+  | [s] => s
+  | args => "(" ++ String.concat " " args ++ ")"
+  end%string.
+
 (*|toggle|*)Axiom num_tests : nat. Extract Constant num_tests => "max_int".
 
 (* --------------------- Tests --------------------- *)
@@ -51,7 +69,7 @@ Definition test_prop_InsertValid (tkv: (Tree * Z * Z)) :=
   prop_InsertValid t k v.
 
 Definition test_prop_InsertValid_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_InsertValid.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_InsertValid.
 
 (*! FuzzChick test_prop_InsertValid (test_prop_InsertValid_fuzzer tt). *)
 
@@ -61,7 +79,7 @@ Definition test_prop_DeleteValid (tk: Tree * Z)  :=
   prop_DeleteValid t k.
 
 Definition test_prop_DeleteValid_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_DeleteValid.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_DeleteValid.
 
 (*! FuzzChick test_prop_DeleteValid (test_prop_DeleteValid_fuzzer tt). *)
 
@@ -71,17 +89,17 @@ Definition test_prop_InsertPost (tkkpv: Tree * Z * Z * Z) :=
   prop_InsertPost t k k' v.
 
 Definition test_prop_InsertPost_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_InsertPost.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_InsertPost.
 
 (*! FuzzChick test_prop_InsertPost (test_prop_InsertPost_fuzzer tt). *)
 
 
 Definition test_prop_DeletePost (tkkp: Tree * Z * Z) :=  
   let '(t, k, k') := tkkp in
-  prop_DeletePost t k k.
+  prop_DeletePost t k k'.
 
 Definition test_prop_DeletePost_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_DeletePost.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_DeletePost.
 
 (*! FuzzChick test_prop_DeletePost (test_prop_DeletePost_fuzzer tt). *)
     
@@ -91,7 +109,7 @@ Definition test_prop_InsertModel (tkv: Tree * Z * Z)  :=
   prop_InsertModel t k v.
 
 Definition test_prop_InsertModel_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_InsertModel.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_InsertModel.
 
 (*! FuzzChick test_prop_InsertModel (test_prop_InsertModel_fuzzer tt). *)
     
@@ -100,16 +118,16 @@ Definition test_prop_DeleteModel (tk: Tree * Z)  :=
   prop_DeleteModel t k.
 
 Definition test_prop_DeleteModel_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_DeleteModel.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_DeleteModel.
 
 (*! FuzzChick test_prop_DeleteModel (test_prop_DeleteModel_fuzzer tt). *)
 
 Definition test_prop_InsertInsert (tkkpvvp: Tree * Z * Z * Z * Z)   :=  
   let '(t, k, k', v, v') := tkkpvvp in
-  prop_InsertInsert t k k' v v.
+  prop_InsertInsert t k k' v v'.
 
 Definition test_prop_InsertInsert_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_InsertInsert.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_InsertInsert.
 
 (*! FuzzChick test_prop_InsertInsert (test_prop_InsertInsert_fuzzer tt). *)
     
@@ -118,7 +136,7 @@ Definition test_prop_InsertDelete (tkkpv: Tree * Z * Z * Z)  :=
   prop_InsertDelete t k k' v.
 
 Definition test_prop_InsertDelete_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_InsertDelete.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_InsertDelete.
 
 (*! FuzzChick test_prop_InsertDelete (test_prop_InsertDelete_fuzzer tt). *)
     
@@ -127,7 +145,7 @@ Definition test_prop_DeleteInsert (tkkpvp: Tree * Z * Z * Z) :=
   prop_DeleteInsert t k k' v'.
 
 Definition test_prop_DeleteInsert_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_DeleteInsert.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_DeleteInsert.
 
 (*! FuzzChick test_prop_DeleteInsert (test_prop_DeleteInsert_fuzzer tt). *)
     
@@ -136,6 +154,6 @@ Definition test_prop_DeleteDelete (tkkp: Tree * Z * Z) :=
   prop_DeleteDelete t k k'.
 
 Definition test_prop_DeleteDelete_fuzzer :=
-  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show test_prop_DeleteDelete.
+  fun (u : unit) => fuzzLoopWith (updMaxDiscard (updMaxSuccess (updAnalysis stdArgs true) num_tests) num_tests) arbitrary fuzz show_case test_prop_DeleteDelete.
 
 (*! FuzzChick test_prop_DeleteDelete (test_prop_DeleteDelete_fuzzer tt). *)
